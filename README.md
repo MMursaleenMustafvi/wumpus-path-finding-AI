@@ -1,32 +1,58 @@
-# Wumpus World — KB Agent (Logic Module v2.8)
 
-A web-based artificial intelligence agent that navigates the classic "Wumpus World" environment using **Propositional Logic** and **Set-of-Support Resolution Refutation**.
 
-**🔗 [Play the Live Demo on Vercel](https://wumpus-ai.vercel.app/)** 
-**🎥 [Watch the Video Breakdown on LinkedIn](https://www.linkedin.com/posts/muhammad-hassaan-16b012254_i-recently-completed-an-artificial-intelligence-ugcPost-7455865935304794112-AVWP)**
+## 🌐 Project Overview
+
+This project presents a browser-based intelligent agent designed to explore the classic **Wumpus World** environment. The agent operates using **propositional logic** combined with a **Set-of-Support Resolution Refutation** mechanism to make safe decisions while navigating an uncertain grid.
+
+🔗 Access the Live Demo on Vercel
+🎥 View the Detailed Explanation on LinkedIn
 
 ---
 
-## 🧠 The AI Logic Engine
-Unlike simple reactive agents, this Knowledge Base (KB) Agent relies entirely on mathematical proof to guarantee safety, falling back to calculated speculation only when mathematically stalled.
+## 🧠 Core Intelligence Mechanism
 
-* **Percept Axioms:** The agent perceives Breezes and Stenches and translates them into biconditional logic (e.g., $B_{2,1} \iff P_{1,1} \lor P_{2,2} \lor P_{3,1}$).
-* **CNF Conversion:** All percepts are strictly translated into Conjunctive Normal Form (CNF) clauses and added to the Knowledge Base.
-* **Resolution Refutation:** Before entering any unvisited cell, the agent uses a **Set-of-Support Resolution Refutation** algorithm. It attempts to derive a contradiction by asking the KB $Ask(\neg P_{r,c})$ and $Ask(\neg W_{r,c})$.
-* **Absolute Safety First:** A cell is only entered if the algorithm mathematically proves it is safe.
+Rather than relying on simple reactive rules, this agent functions as a **knowledge-driven system**. It continuously builds and reasons over a logical knowledge base to ensure safe movement, resorting to calculated risk only when no provably safe option exists.
 
-## 🎯 Features
-* **Dynamic Grid Generation:** Configurable from 3x3 up to 8x8 grids. The environment generator guarantees the start zone is safe and that gold is never completely walled off by pits.
-* **Smart & Speculative Shooting:** The agent will shoot its arrow if it has mathematically deduced the exact coordinates of the Wumpus. If stalled by stench without a proven target, it will fire speculatively down the most likely vector. Arrow misses generate negative assertions ($-W$) to feed new facts back into the KB.
-* **Live Telemetry:** Tracks the agent's current position, active percepts, total KB clauses, and inference resolution steps in real-time.
-* **BFS Pathfinding:** Uses Breadth-First Search to navigate back through known-safe nodes after discovering gold or avoiding stalled states.
+* **Percept Interpretation:**
+  Environmental signals such as *Breeze* and *Stench* are converted into logical expressions. For instance, a breeze in a cell implies that at least one adjacent cell contains a pit.
 
-## 🛠️ Tech Stack
+* **CNF Representation:**
+  All logical expressions are transformed into **Conjunctive Normal Form (CNF)** before being stored in the knowledge base, ensuring compatibility with resolution-based inference.
+
+* **Resolution-Based Reasoning:**
+  Before entering any unexplored cell, the agent attempts to prove its safety by querying the knowledge base (e.g., confirming the absence of pits and the Wumpus). This is done through a resolution refutation process that searches for contradictions.
+
+* **Safety Guarantee:**
+  A move is executed only when the system can logically verify that the target cell is safe.
+
+---
+
+## 🎯 Key Features
+
+* **Adjustable Environment:**
+  Users can define grid sizes ranging from 3×3 to 8×8. The environment generator ensures the starting region is hazard-free and that the gold remains reachable.
+
+* **Intelligent Arrow Strategy:**
+  If the agent determines the exact position of the Wumpus, it fires with certainty. In uncertain scenarios with strong indicators (like stench), it may take a calculated shot. Missed attempts help refine knowledge by eliminating possibilities.
+
+* **Real-Time Monitoring:**
+  The interface displays live updates including agent position, current percepts, number of knowledge base clauses, and total inference steps.
+
+* **Path Optimization:**
+  A Breadth-First Search (BFS) strategy is used for efficient navigation, especially when returning safely after locating the gold.
+
+---
+
+## 🛠️ Technology Stack
+
 * **Frontend:** HTML5, CSS3 (Vanilla)
-* **Logic Engine:** JavaScript (ES6+)
+* **Logic Implementation:** JavaScript (ES6+)
 * **Deployment:** Vercel
 
-## 👨‍💻 Author
-**Name:** Muhammad Hassaan
-**Identification:** 24F-0736 
-**GitHub:** [@Z-HaSsAaN](https://github.com/Z-HaSsAaN)
+---
+
+## 👨‍💻 Developed By
+
+**Muhammad Mursaleen Mustafvi**
+
+
